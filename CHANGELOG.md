@@ -4,6 +4,11 @@ All notable changes to the SCSKiller app and command line. Versions follow [Sema
 
 ## [Unreleased]
 
+**New on Windows**
+
+- Unreal Engine 6.0 games, Fortnite's current build among them, are read from their game files instead of showing
+  "Unreal newer than 5.8 isn't supported yet".
+
 ## [1.4.9] - 2026-11-21
 
 **Fixed**

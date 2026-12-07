@@ -13,8 +13,8 @@ carry the values).
 #>
 param([switch]$StripKept, [switch]$KeepTemp)
 $ErrorActionPreference = "Stop"
-$commit = "b4e95441bcf0c975eb3adb68c0fb44c740c2cf62"   # CUE4Parse 1.2.2.202609's nuspec
-$version = "1.2.2.202609-scsk.1"
+$commit = "0bf1d0d6495e9c110e872cf5de4fc7887f0b9ffe"   # CUE4Parse master after 1.2.2.202612: IoStore TOC version 11 (UE 6.0, Fortnite)
+$version = "1.2.2.202612-scsk.1"
 $here = $PSScriptRoot
 $repo = Split-Path (Split-Path $here -Parent) -Parent
 $feed = Join-Path $repo "build\packages\"

@@ -56,11 +56,14 @@ gut GameTypes/SilverPalace/Encryption/*
 gut GameTypes/OPA/Encryption/*
 gut GameTypes/NFS/Mobile/**
 # Lua and table keys: Roco Kingdom World, Snowbreak, Undawn, Strinova, Lord of Mysteries, Ni no Kuni: Cross Worlds
-gut GameTypes/RocoKingdomWorld/Lua/*
+gut GameTypes/Tencent/RocoKingdomWorld/Lua/*
 gut GameTypes/Snowbreak/Encryption/Lua/*
 gut GameTypes/UDWN/Lua/*
 gut GameTypes/Strinova/Lua/*
 gut GameTypes/LordOfMysteries/UE4/Lua/*
 gut GameTypes/Netmarble/NiNoKuni/UE4/Encryption/*
+# Roco Kingdom World's configurable pak crypto tables and Misa Online's key mask (new after 1.2.2.202609)
+gut GameTypes/Tencent/RocoKingdomWorld/Encryption/FConfigurableCrypto.cs
+gut GameTypes/MisaOnline/Encryption/**
 # their pak footer masks
 gut-if UE4/Pak/Objects/FPakInfo.cs GAME_GameForPeace GAME_PUBGMobile GAME_PUBGLite GAME_ArenaBreakoutMobile GAME_ArenaBreakoutInfinite GAME_DragonQuestXI GAME_ValorantSource GAME_SilverPalace GAME_OnePieceAmbition

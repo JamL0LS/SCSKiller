@@ -2144,7 +2144,7 @@ public sealed partial class ScsKiller : IScsKiller
     /// was built before inline ray tracing was counted, or the engine now says the game builds no state object: the plan
     /// check (<see cref="CheckPlans"/>) or the next compile plans it again.</summary>
     static bool RtPlanCheck(GameRecord r, EngineInfo? e) => NeedsRtRecording(r.Plan?.Stats)
-        && (r.RecordingImportedAt > r.PlanBuiltAt || r.Plan!.Stats.RtInline == null && e is { Family: "Unreal" } && e.Version.StartsWith('5') || e is { NoRtPipelines: true });
+        && (r.RecordingImportedAt > r.PlanBuiltAt || r.Plan!.Stats.RtInline == null && e is { Family: "Unreal" } && (e.Version.StartsWith('5') || e.Version.StartsWith('6')) || e is { NoRtPipelines: true });
 
     /// <summary>A recorded launch this long shows what the player's setup uses (the "about 5 minutes" the app asks for).</summary>
     public static readonly TimeSpan EnoughRecording = TimeSpan.FromMinutes(5);

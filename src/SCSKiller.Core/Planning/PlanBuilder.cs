@@ -1526,7 +1526,7 @@ sealed class PlanBuilder
                 mapRs = null;
             }
 
-        if (engine.Family == "Unreal" && engine.Version.StartsWith("5.")) SharedAcrossMaps(sink, Usable);
+        if (engine.Family == "Unreal" && (engine.Version.StartsWith("5.") || engine.Version.StartsWith("6."))) SharedAcrossMaps(sink, Usable);
         // once per shader, as a stage set left out (the plan's StageSets and LeftOut): its stage sets aren't enumerated
         if (unpairedShaders.Count is > 0 and var u)
         {
@@ -1772,7 +1772,7 @@ sealed class PlanBuilder
     {
         // UE 5 hit groups: 6 system root constants (HitGroupSystemRootConstants is 24 bytes in 5.1's and 5.4's libraries, 16 from 5.5)
         var ue = engine.Family == "Unreal" && Version.TryParse(engine.Version, out var v) ? v : null;
-        var d = RtCollections.LocalRs(lib.Counts, rayGen, lib.Bindings, ue?.Major == 5 ? 6u : 4u, ue >= new Version(5, 5));
+        var d = RtCollections.LocalRs(lib.Counts, rayGen, lib.Bindings, ue?.Major >= 5 ? 6u : 4u, ue >= new Version(5, 5));
         if (!rsCache.TryGetValue(d.Key, out var h))
         {
             try
@@ -1913,7 +1913,7 @@ sealed class PlanBuilder
         // Unreal 5's hardware Lumen traces inline, compiled with the rest from the game files; its DXIL libraries serve passes
         // a game may never run (path tracing). Townfall's community recordings: 1,193 inline PSOs, no state object, 10,278 libraries
         // a game with no DXIL library in its files traces rays inline (PRAGMATA: 748 RayQuery compute shaders, no library)
-        var rtInline = rtLibs == 0 || engine.Family == "Unreal" && engine.Version.StartsWith('5')
+        var rtInline = rtLibs == 0 || engine.Family == "Unreal" && (engine.Version.StartsWith('5') || engine.Version.StartsWith('6'))
             ? maps.Where(m => m.Platform == plat).SelectMany(m => m.Shas).Distinct().Count(h => bc.TryGetValue(h, out var s) && s.InlineRayTracing) : 0;
         var maxSm = Rehydrate.References(body.Concat(replays).Concat(replayable))
             .Select(h => bc.TryGetValue(h, out var s) ? s.ShaderModel.Split('_') is [_, "6", var m] && int.TryParse(m, out var minor) ? new Version(6, minor) : null

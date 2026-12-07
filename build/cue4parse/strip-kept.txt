@@ -5,7 +5,7 @@ gut GameTypes/UDWN/Encryption/**
 gut GameTypes/Snowbreak/Encryption/Aes/*
 gut-if UE4/Pak/Objects/FPakEntry.cs GAME_Snowbreak
 gut GameTypes/MindsEye/Encryption/**
-gut GameTypes/RocoKingdomWorld/Encryption/**
+gut GameTypes/Tencent/RocoKingdomWorld/Encryption/**
 gut GameTypes/PMA/Encryption/**
 gut GameTypes/UWO/Encryption/**
 gut GameTypes/SD/Encryption/**

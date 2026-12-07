@@ -9,13 +9,14 @@ SCSKiller's own licence: GPL-3.0-or-later (LICENSE), with an additional permissi
 | Component | Version | Licence | Copyright | Project | Text |
 |---|---|---|---|---|---|
 | .NET runtime (self-contained) | 10.0.12 | MIT | Copyright (c) .NET Foundation and Contributors | https://github.com/dotnet/runtime | [L1](#l1) |
-| Microsoft.Bcl.Memory | 10.0.12 | MIT | © Microsoft Corporation | https://github.com/dotnet/runtime | [L1](#l1) |
+| Microsoft.Bcl.Memory | 11.0.0 | MIT | © Microsoft Corporation | https://github.com/dotnet/runtime | [L1](#l1) |
 | System.IO.Hashing | 10.0.10 | MIT | © Microsoft Corporation | https://github.com/dotnet/runtime | [L1](#l1) |
 | System.Numerics.Tensors | 10.0.10 | MIT | © Microsoft Corporation | https://github.com/dotnet/runtime | [L1](#l1) |
 | Windows App SDK (Runtime 2.5.1, Foundation 2.3.12, Base 2.0.4, Interactive Experiences 2.1.9) | 2.5.1 | LicenseRef-Microsoft-WindowsAppSDK | © Microsoft Corporation | https://github.com/microsoft/windowsappsdk | [L2](#l2) |
 | Microsoft.Windows.SDK.NET (C#/WinRT projection, WinRT.Runtime) | 10.0.26100.57 | LicenseRef-Microsoft-WindowsSDK | © Microsoft Corporation | https://aka.ms/WinSDKLicenseURL | - |
 | Microsoft Visual C++ runtime (vcruntime140.dll, vcruntime140_1.dll, msvcp140.dll) | 14.x | LicenseRef-Microsoft-VisualStudio | © Microsoft Corporation | https://learn.microsoft.com/visualstudio/releases/vs18/redistribution | - |
-| CUE4Parse (modified) | 1.2.2.202609 | Apache-2.0 | Copyright (c) 2026 FabianFG | https://github.com/FabianFG/CUE4Parse | [L4](#l4) |
+| CUE4Parse (modified) | 1.2.2.202612+0bf1d0d | Apache-2.0 | Copyright (c) 2026 FabianFG | https://github.com/FabianFG/CUE4Parse | [L4](#l4) |
+| Berrysoft.XXTea | 4.0.9 | MIT | Copyright (c) 2019 Berrysoft | https://github.com/Berrysoft/Berrysoft.XXTea | [L44](#l44) |
 | Blake3.NET | 3.0.2 | BSD-2-Clause | Copyright (c) 2020, Alexandre Mutel | https://github.com/xoofx/Blake3.NET | [L5](#l5) |
 | BouncyCastle.Cryptography | 2.6.2 | MIT | Copyright (c) 2000-2025 The Legion of the Bouncy Castle Inc. | https://www.bouncycastle.org | [L6](#l6) |
 | CommunityToolkit.HighPerformance | 8.4.2 | MIT | Copyright © .NET Foundation and Contributors | https://github.com/CommunityToolkit/dotnet | [L7](#l7) |
@@ -72,7 +73,7 @@ SCSKiller's own licence: GPL-3.0-or-later (LICENSE), with an additional permissi
 - **Windows App SDK (Runtime 2.5.1, Foundation 2.3.12, Base 2.0.4, Interactive Experiences 2.1.9)**: Its notices ship as notices\WindowsAppSDK-NOTICE.txt.
 - **Microsoft.Windows.SDK.NET (C#/WinRT projection, WinRT.Runtime)**: Part of the .NET SDK's Windows targeting pack. The package has no licence file. Its terms are at https://aka.ms/WinSDKLicenseURL.
 - **CommunityToolkit.HighPerformance**: Its notices ship as notices\CommunityToolkit-ThirdPartyNotices.txt.
-- **CUE4Parse (modified)**: Built from source at the commit of its 1.2.2.202609 package by build/cue4parse/build.ps1, changed by the SCSKiller authors: every game key and decryption constant removed, and the Theia and .utoc keys taken from the caller. The changed files are listed in the package's MODIFIED.txt. Its NOTICE credits, as material it includes: UAssetAPI, Infrablack.UE4Config, LZMA-SDK, Newtonsoft.Json, System.Memory, System.Runtime.CompilerServices.Unsafe, K4os.Compression.LZ4, ZstdSharp.Port, BouncyCastle.Cryptography, FixedMathSharp, GenericReader, OffiUtils, Oodle.NET, Zlib-ng.NET, Fmod5Sharp, CriWareLibrary, VGAudio, SubstreamSharp, AssetRipper.TextureDecoder and FFVII-Rebirth-Mesh-Patcher (MIT), DotNetZip (MS-PL), Serilog and SwiftShader (Apache-2.0), Blake3 (BSD-2-Clause), crunch (zlib) and vgmstream (ISC-style).
+- **CUE4Parse (modified)**: Built from source at commit 0bf1d0d (master after its 1.2.2.202612 package, for IoStore TOC version 11) by build/cue4parse/build.ps1, changed by the SCSKiller authors: every game key and decryption constant removed, and the Theia and .utoc keys taken from the caller. The changed files are listed in the package's MODIFIED.txt. Its NOTICE credits, as material it includes: UAssetAPI, Infrablack.UE4Config, LZMA-SDK, Newtonsoft.Json, System.Memory, System.Runtime.CompilerServices.Unsafe, K4os.Compression.LZ4, ZstdSharp.Port, BouncyCastle.Cryptography, FixedMathSharp, GenericReader, OffiUtils, Oodle.NET, Zlib-ng.NET, Fmod5Sharp, CriWareLibrary, VGAudio, SubstreamSharp, AssetRipper.TextureDecoder and FFVII-Rebirth-Mesh-Patcher (MIT), DotNetZip (MS-PL), Serilog and SwiftShader (Apache-2.0), Blake3 (BSD-2-Clause), crunch (zlib) and vgmstream (ISC-style).
 - **zlib-ng (zlib-ng2.dll, libz-ng.so)**: Native codec next to the app's and the CLI's executables, from the Zlib-ng.NET release assets, checked against a pinned SHA-256.
 - **Oodle Data (oodle-data-shared.dll, liboodle-data-shared.so)**: Proprietary software of Epic Games Tools (RAD Game Tools), with no published licence text. SCSKiller has no agreement with Epic or RAD. CUE4Parse downloads it from github.com/WorkingRobot/OodleUE (builds of the Oodle Data source that ships with Unreal Engine, no licence file there), checked against a pinned SHA-256. Releases leave it out (build/publish.ps1 -NoOodle) and the app downloads it on first use. Whether a build that includes it may be redistributed hasn't been established.
 - **Velopack**: the installer and updater. Its Update.exe and Setup.exe come from the same MIT source, built by `vpk pack`.
@@ -1993,6 +1994,34 @@ Used by: Tmds.DBus.Protocol
 MIT License
 
 Copyright Tom Deseyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### L44
+
+Used by: Berrysoft.XXTea
+
+```text
+MIT License
+
+Copyright (c) 2019 Berrysoft
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
